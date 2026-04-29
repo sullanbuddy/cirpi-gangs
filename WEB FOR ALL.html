@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirpi Foundation | Elite Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --boy-glow: #3b82f6;
+            --girl-glow: #ec4899;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--boy-glow), var(--girl-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .controls { margin-bottom: 40px; display: flex; gap: 10px; }
+        
+        button {
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover, button.active { background: rgba(255,255,255,0.1); border-color: var(--text); }
+
+        #searchBox {
+            padding: 15px 25px;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            outline: none;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .container { 
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .card { 
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .card:hover { transform: translateY(-10px) scale(1.05); }
+        .boy-card:hover { box-shadow: 0 0 20px var(--boy-glow); border-color: var(--boy-glow); }
+        .girl-card:hover { box-shadow: 0 0 20px var(--girl-glow); border-color: var(--girl-glow); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+<center><img src="image logo/WhatsApp Image 2026-04-29 at 6.39.56 PM-Photoroom (1).png" alt=""></center>
+    <h1>Cirpi Directory</h1>
+    
+    <input type="text" id="searchBox" placeholder="Search members by name..." onkeyup="filter()">
+    
+    <div class="controls">
+        <button onclick="show('all')" class="active">All</button>
+        <button onclick="show('boy')">Boys</button>
+        <button onclick="show('girl')">Girls</button>
+    </div>
+
+    <div id="membersContainer" class="container"></div>
+
+    <script>
+        const members = [
+            { name: "JHONSON . A", gender: "boy", link: "https://johnson2k.github.io/portfolio/" },
+            { name: "BHARADHAN . k", gender: "boy", link: "https://bharadhansanjai-eng.github.io/Test/html"},
+            { name: "SUBRAMANI . k", gender: "boy", link: "https://subramanifazil-del.github.io/portfolio/proflie" },
+            { name: "NITHISH KUMAR. R", gender: "boy", link: "https://nithishkumar31.github.io/NithishKumar/Exaple.html" },
+            { name: "SANTHOSH . K", gender: "boy", link: "https://santhosh2k26.github.io/santhosh/" },
+            { name: "SANJAY. V ", gender: "boy", link: "https://bharadhansanjai-eng.github.io/sanjai/sanjai.html" },
+            { name: "TAMIL SELVAN . B ", gender: "boy", link: "https://sullanbuddy.github.io/tamil/" },
+            { name: "SADHASIVAM . M", gender: "boy", link: "https://jaip89242-cpu.github.io/sadhasivam/sadha.html" },
+            { name: "ALAGAPPAN . D", gender: "boy", link: "https://alagappan-tech.github.io/Alagappan/introduction" },
+            { name: "ITHAYA KUMAR . A", gender: "boy", link: "https://nithishkumar31.github.io/ithaya/Example.html" },
+            { name: "GUNAAL . S", gender: "boy", link: "https://sullanbuddy.github.io/profile/profile.html" },
+            { name: "FAZIL . S", gender: "boy", link: "https://subramanifazil-del.github.io/fazil-profile/FAZIL" },
+            { name: "DHANUSH . M", gender: "boy", link: "https://lokesh16102008.github.io/dhanush2/Dhanus.html" },
+            { name: "LOKESH . A", gender: "boy", link: "https://lokesh16102008.github.io/a.lokesh01/Loki" },
+            { name: "MANOJ . K", gender: "boy", link: "https://sullanbuddy.github.io/gun/2ndmano.html" },
+            { name: "SANTHOSH . S", gender: "boy", link: "https://santhoshsanjeevan.my.canva.site/santhoshprofile" },
+            { name: "HARI HARA SUDHAN . P", gender: "boy", link: "https://hariharan474.github.io/Hariharan/hari.html" },
+            { name: "PRASANTH . M", gender: "boy", link: "https://alagappan-tech.github.io/Prasanth_proflie/proflie" },
+            { name: "JAI PRAKASH . J ", gender: "boy", link: "#" },
+            { name: "KIRUSHANTHINI . V ", gender: "girl", link: "https://kirushanthiniv1-jpg.github.io/priya/" },
+            { name: "KAVITHA . R", gender: "girl", link: "https://kavix07.github.io/kavitha_commit/kavi.html" },
+            { name: "SWETHA . K", gender: "girl", link: "https://swxthx01.github.io/sweetha_commit/swetha.html" },
+            { name: "PRIYA DHARSHINI . S", gender: "girl", link: "https://thentamil.github.io/priyatharshini/project.html" },
+            { name: "EZHILINI . K", gender: "girl", link: "https://ezhilakal-legend.github.io/ezhil2009/new.html" },
+            { name: "LINCIYA . K", gender: "girl", link: "https://ezhilakal-legend.github.io/Linciyaa/Profile.html" },
+            { name: "VANISHA . R ", gender: "girl", link: "https://vanishamadhu197-pgh.github.io/vani/example.html" },
+            { name: "SHARMILA . A", gender: "girl", link: "https://shxrmilx.github.io/profile/" },
+            { name: "JEEVANA . S", gender: "girl", link: "https://kirushanthiniv1-jpg.github.io/priya_commit/" },
+            { name: "SHANUGA PRIYA . P", gender: "girl", link: "https://thentamil.github.io/priyatharshini/project.html" },
+            { name: "THEN TAMIL . R", gender: "girl", link: "https://thentamil.github.io/thean-proflie/then" }
+        ];
+
+        let currentFilter = 'all';
+
+        function render(filterType = 'all') {
+            const cont = document.getElementById('membersContainer');
+            cont.innerHTML = '';
+            members.forEach(m => {
+                if (filterType !== 'all' && m.gender !== filterType) return;
+                const card = document.createElement('a');
+                card.href = m.link;
+                card.className = `card ${m.gender}-card`;
+                card.innerHTML = `<h3>${m.name}</h3>`;
+                cont.appendChild(card);
+            });
+        }
+
+        function show(type) {
+            currentFilter = type;
+            document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            render(type);
+        }
+
+        function filter() {
+            const q = document.getElementById('searchBox').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(c => {
+                const name = c.innerText.toLowerCase();
+                c.style.display = name.includes(q) ? 'block' : 'none';
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>
